@@ -67,7 +67,7 @@ namespace Microsoft.Spark.Sql.Types
         /// Returns the hash code of the current object.
         /// </summary>
         /// <returns>The hash code of the current object</returns>
-        public override int GetHashCode() => base.GetHashCode();
+        public override int GetHashCode() => _dateTime.Date.GetHashCode();
 
         /// <summary>
         /// Returns DateTime object describing this type.
