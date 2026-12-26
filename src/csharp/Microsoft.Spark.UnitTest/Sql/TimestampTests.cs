@@ -10,6 +10,23 @@ namespace Microsoft.Spark.UnitTest
 {
     public class TimestampTests
     {
+        [Theory]
+        [InlineData(-11, -2)]
+        [InlineData(-10, -1)]
+        [InlineData(-1, -1)]
+        [InlineData(0, 0)]
+        [InlineData(1, 0)]
+        [InlineData(11, 1)]
+        public void GetIntervalInMicrosecondsFloorsToWholeMicroseconds(
+            long ticks,
+            long expectedMicroseconds)
+        {
+            var epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var timestamp = new Timestamp(epoch.AddTicks(ticks));
+
+            Assert.Equal(expectedMicroseconds, timestamp.GetIntervalInMicroseconds());
+        }
+
         [Fact]
         public void TimestampTest()
         {
