@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -eu
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if ! formatter=$(command -v scalafmt) || [[ "$formatter" -ef dev/scalafmt ]]; then
+    echo "Install scalafmt and add it to PATH. See docs/coding-guidelines/scala-coding-style.md." >&2
+    exit 127
+fi
+
+exec "$formatter" --config dev/.scalafmt.conf --mode anygit "$@"

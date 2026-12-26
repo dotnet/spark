@@ -1,6 +1,24 @@
 Scala Coding Style
 ===============
 
-* For Scala code, we follow the official [Scala style guide](https://docs.scala-lang.org/style/). 
-* For formatting, [scalafmt](https://scalameta.org/scalafmt) is used with the custom configuration (found in [/dev/.scalafmt.conf](/dev/.scalafmt.conf))
-  * Installation of `scalafmt` can be found [here](https://scalameta.org/scalafmt/docs/installation.html)
+Follow the official [Scala style guide](https://docs.scala-lang.org/style/).
+[Install the Scalafmt CLI](https://scalameta.org/scalafmt/docs/installation.html)
+and make sure `scalafmt` is on your `PATH`. Use the version pinned in
+[/dev/.scalafmt.conf](/dev/.scalafmt.conf).
+
+Run these commands from the repository root. File arguments are relative to
+that directory.
+
+```bash
+# Check formatting without writing files
+./dev/scalafmt --test
+
+# Format the Scala files in one module
+./dev/scalafmt src/scala/microsoft-spark-3-5
+
+# Format all tracked Scala files, including benchmarks
+./dev/scalafmt
+```
+
+The script passes arguments through to Scalafmt and returns its exit status.
+Use `--test` with a path to check just that file or directory.
