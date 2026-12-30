@@ -67,12 +67,12 @@ class DotnetBackend extends Logging {
     channelFuture.channel().localAddress().asInstanceOf[InetSocketAddress].getPort
   }
 
-  private[dotnet] def setCallbackClient(address: String, port: Int): Unit = synchronized {
+  private[dotnet] def setCallbackClient(address: String, port: Int, secret: String): Unit = synchronized {
     callbackClient = callbackClient match {
       case Some(_) => throw new Exception("Callback client already set.")
       case None =>
         logInfo(s"Connecting to a callback server at $address:$port")
-        Some(new CallbackClient(new SerDe(objectTracker), address, port))
+        Some(new CallbackClient(new SerDe(objectTracker), address, port, secret))
     }
   }
 

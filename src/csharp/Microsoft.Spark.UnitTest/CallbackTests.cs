@@ -12,6 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Spark.Interop.Ipc;
 using Microsoft.Spark.Network;
+using Microsoft.Spark.Utils;
 using Moq;
 using Xunit;
 
@@ -69,6 +70,7 @@ namespace Microsoft.Spark.UnitTest
                 ISocketWrapper clientSocket = SocketFactory.CreateSocket();
                 clientSockets[i] = clientSocket;
                 clientSocket.Connect(ipEndpoint.Address, ipEndpoint.Port);
+                Assert.True(Authenticator.AuthenticateAsClient(clientSocket.InputStream, callbackServer.Secret));
 
                 WriteAndReadTestData(clientSocket, callbackHandler, i);
             }
@@ -140,6 +142,32 @@ namespace Microsoft.Spark.UnitTest
         }
 
         [Fact]
+        public void TestCallbackConnectionRejectsUnauthenticatedClient()
+        {
+            var tokenSource = new CancellationTokenSource();
+            var callbackHandlersDict = new ConcurrentDictionary<int, ICallbackHandler>();
+            var callbackHandler = new TestCallbackHandler { Id = 1 };
+            callbackHandlersDict[callbackHandler.Id] = callbackHandler;
+
+            using ISocketWrapper serverListener = SocketFactory.CreateSocket();
+            serverListener.Listen();
+
+            var ipEndpoint = (IPEndPoint)serverListener.LocalEndPoint;
+            using ISocketWrapper clientSocket = SocketFactory.CreateSocket();
+            clientSocket.Connect(ipEndpoint.Address, ipEndpoint.Port);
+
+            ISocketWrapper serverSocket = serverListener.Accept();
+            var callbackConnection = new CallbackConnection(0, serverSocket, callbackHandlersDict, "expected-secret");
+            Task task = Task.Run(() => callbackConnection.Run(tokenSource.Token));
+
+            Assert.False(Authenticator.AuthenticateAsClient(clientSocket.InputStream, "wrong-secret"));
+            task.Wait();
+
+            Assert.False(callbackConnection.IsRunning);
+            Assert.Empty(callbackHandler.Inputs);
+        }
+
+        [Fact]
         public void TestJvmCallbackClientProperty()
         {
             var server = new CallbackServer(_mockJvm.Object, run: false);
@@ -165,7 +193,8 @@ namespace Microsoft.Spark.UnitTest
 
             // Don't use "using" here. The CallbackConnection will dispose the socket.
             ISocketWrapper serverSocket = serverListener.Accept();
-            var callbackConnection = new CallbackConnection(0, serverSocket, callbackHandlersDict);
+            string secret = "test-secret";
+            var callbackConnection = new CallbackConnection(0, serverSocket, callbackHandlersDict, secret);
             Task task = Task.Run(() => callbackConnection.Run(token));
 
             if (token.IsCancellationRequested)
@@ -175,6 +204,7 @@ namespace Microsoft.Spark.UnitTest
             }
             else
             {
+                Assert.True(Authenticator.AuthenticateAsClient(clientSocket.InputStream, secret));
                 WriteAndReadTestData(clientSocket, callbackHandler, inputToHandler);
 
                 if (callbackHandler.Throws)

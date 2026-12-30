@@ -9,6 +9,7 @@ using System.IO;
 using System.Threading;
 using Microsoft.Spark.Network;
 using Microsoft.Spark.Services;
+using Microsoft.Spark.Utils;
 
 namespace Microsoft.Spark.Interop.Ipc
 {
@@ -30,6 +31,8 @@ namespace Microsoft.Spark.Interop.Ipc
         /// </summary>
         private readonly ConcurrentDictionary<int, ICallbackHandler> _callbackHandlers;
 
+        private readonly string _secret;
+
         private volatile bool _isRunning = false;
 
         private int _numCallbacksRun = 0;
@@ -37,11 +40,13 @@ namespace Microsoft.Spark.Interop.Ipc
         internal CallbackConnection(
             long connectionId,
             ISocketWrapper socket,
-            ConcurrentDictionary<int, ICallbackHandler> callbackHandlers)
+            ConcurrentDictionary<int, ICallbackHandler> callbackHandlers,
+            string secret)
         {
             ConnectionId = connectionId;
             _socket = socket;
             _callbackHandlers = callbackHandlers;
+            _secret = secret;
 
             s_logger.LogInfo(
                 $"[{ConnectionId}] Connected with RemoteEndPoint: {socket.RemoteEndPoint}");
@@ -83,6 +88,18 @@ namespace Microsoft.Spark.Interop.Ipc
 
             try
             {
+                if (!_isRunning)
+                {
+                    return;
+                }
+
+                if (!Authenticator.AuthenticateAsServer(_socket, _secret))
+                {
+                    _isRunning = false;
+                    s_logger.LogError($"[{ConnectionId}] Authentication failed.");
+                    return;
+                }
+
                 while (_isRunning)
                 {
                     ConnectionStatus connectionStatus =

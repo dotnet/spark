@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Net;
+using System.Security.Cryptography;
 using System.Threading;
 using Microsoft.Spark.Network;
 using Microsoft.Spark.Services;
@@ -61,6 +62,8 @@ namespace Microsoft.Spark.Interop.Ipc
         /// </summary>
         private int _callbackCounter = 0;
 
+        private readonly string _secret = GenerateSecret();
+
         private bool _isRunning = false;
 
         private ISocketWrapper _listener;
@@ -68,6 +71,8 @@ namespace Microsoft.Spark.Interop.Ipc
         private JvmObjectReference _jvmCallbackClient;
 
         internal int CurrentNumConnections => _connections.Count;
+
+        internal string Secret => _secret;
 
         internal JvmObjectReference JvmCallbackClient
         {
@@ -133,7 +138,8 @@ namespace Microsoft.Spark.Interop.Ipc
                     "DotnetHandler",
                     "connectCallback",
                     localEndPoint.Address.ToString(),
-                    localEndPoint.Port);
+                    localEndPoint.Port,
+                    _secret);
 
                 s_logger.LogInfo($"Started CallbackServer on {localEndPoint}");
 
@@ -173,7 +179,7 @@ namespace Microsoft.Spark.Interop.Ipc
                 {
                     ISocketWrapper socket = listener.Accept();
                     var connection =
-                        new CallbackConnection(connectionId, socket, _callbackHandlers);
+                        new CallbackConnection(connectionId, socket, _callbackHandlers, _secret);
 
                     _waitingConnections.Add(connection);
                     _connections[connectionId] = connection;
@@ -249,6 +255,17 @@ namespace Microsoft.Spark.Interop.Ipc
                 s_logger.LogError($"RunWorkerThread() exits with an exception: {e}");
                 Shutdown();
             }
+        }
+
+        private static string GenerateSecret()
+        {
+            byte[] secret = new byte[32];
+            using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(secret);
+            }
+
+            return Convert.ToBase64String(secret);
         }
 
         /// <summary>

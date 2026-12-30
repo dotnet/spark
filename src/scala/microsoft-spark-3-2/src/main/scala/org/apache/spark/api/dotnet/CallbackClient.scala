@@ -20,7 +20,7 @@ import scala.collection.mutable.Queue
  * @param address The address of the Dotnet CallbackServer
  * @param port The port of the Dotnet CallbackServer
  */
-class CallbackClient(serDe: SerDe, address: String, port: Int) extends Logging {
+class CallbackClient(serDe: SerDe, address: String, port: Int, secret: String) extends Logging {
   private[this] val connectionPool: Queue[CallbackConnection] = Queue[CallbackConnection]()
 
   private[this] var isShutdown: Boolean = false
@@ -50,7 +50,7 @@ class CallbackClient(serDe: SerDe, address: String, port: Int) extends Logging {
       return Some(connectionPool.dequeue())
     }
 
-    Some(new CallbackConnection(serDe, address, port))
+    Some(new CallbackConnection(serDe, address, port, secret))
   }
 
   private def addConnection(connection: CallbackConnection): Unit = synchronized {

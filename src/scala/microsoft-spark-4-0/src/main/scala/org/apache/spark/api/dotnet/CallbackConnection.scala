@@ -18,10 +18,23 @@ import org.apache.spark.internal.Logging
  * @param address The address of the Dotnet CallbackServer
  * @param port The port of the Dotnet CallbackServer
  */
-class CallbackConnection(serDe: SerDe, address: String, port: Int) extends Logging {
+class CallbackConnection(serDe: SerDe, address: String, port: Int, secret: String) extends Logging {
   private[this] val socket: Socket = new Socket(address, port)
   private[this] val inputStream: DataInputStream = new DataInputStream(socket.getInputStream)
   private[this] val outputStream: DataOutputStream = new DataOutputStream(socket.getOutputStream)
+
+  authenticate()
+
+  private def authenticate(): Unit = {
+    serDe.writeString(outputStream, secret)
+    outputStream.flush()
+
+    val authStatus = serDe.readString(inputStream)
+    if (authStatus != "ok") {
+      close()
+      throw new Exception("Authentication to .NET callback server failed.")
+    }
+  }
 
   def send(
       callbackId: Int,
