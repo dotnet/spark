@@ -18,68 +18,68 @@
     {
       "version": "3.0.0",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795909089,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804414039,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:57Z",
+      "completedAt": "2026-12-31T05:37:30Z"
     },
     {
       "version": "3.0.0",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795908971,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803426376,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:29Z",
+      "completedAt": "2026-12-31T05:34:57Z"
     },
     {
       "version": "3.0.1",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795898550,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804203524,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:26Z",
+      "completedAt": "2026-12-31T05:36:58Z"
     },
     {
       "version": "3.0.1",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795908820,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803439232,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:32Z",
+      "completedAt": "2026-12-31T05:35:02Z"
     },
     {
       "version": "3.0.2",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795898578,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804185708,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:20Z",
+      "completedAt": "2026-12-31T05:37:00Z"
     },
     {
       "version": "3.0.2",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795902251,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803753261,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:22:41Z",
+      "completedAt": "2026-12-31T05:35:45Z"
     },
     {
       "version": "3.1.1",
@@ -95,24 +95,24 @@
     {
       "version": "3.1.1",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795905778,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803535760,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:22:35Z",
+      "completedAt": "2026-12-31T05:35:18Z"
     },
     {
       "version": "3.1.2",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795911984,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:05Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804068774,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:48Z",
+      "completedAt": "2026-12-31T05:36:38Z"
     },
     {
       "version": "3.1.2",
@@ -128,24 +128,24 @@
     {
       "version": "3.2.1",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795894927,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:02Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804017304,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:43Z",
+      "completedAt": "2026-12-31T05:36:33Z"
     },
     {
       "version": "3.2.1",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795898257,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803136962,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:24Z",
+      "completedAt": "2026-12-31T05:34:09Z"
     },
     {
       "version": "3.2.2",
@@ -161,13 +161,13 @@
     {
       "version": "3.2.2",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795909049,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803051517,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:12Z",
+      "completedAt": "2026-12-31T05:34:04Z"
     },
     {
       "version": "3.2.3",
@@ -194,24 +194,24 @@
     {
       "version": "3.3.0",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795912839,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:05Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803830273,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:28Z",
+      "completedAt": "2026-12-31T05:35:59Z"
     },
     {
       "version": "3.3.0",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795901816,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803687530,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:22:40Z",
+      "completedAt": "2026-12-31T05:35:33Z"
     },
     {
       "version": "3.3.1",
@@ -238,24 +238,24 @@
     {
       "version": "3.3.2",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795909222,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803866651,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:29Z",
+      "completedAt": "2026-12-31T05:36:02Z"
     },
     {
       "version": "3.3.2",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795905910,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:04Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803325546,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:37Z",
+      "completedAt": "2026-12-31T05:34:40Z"
     },
     {
       "version": "3.3.3",
@@ -326,13 +326,13 @@
     {
       "version": "3.4.1",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795898523,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:03Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803885441,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:24Z",
+      "completedAt": "2026-12-31T05:36:12Z"
     },
     {
       "version": "3.4.1",
@@ -414,13 +414,13 @@
     {
       "version": "3.5.0",
       "platform": "Windows",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795917743,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:06Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163804054735,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:20:57Z",
+      "completedAt": "2026-12-31T05:36:32Z"
     },
     {
       "version": "3.5.0",
@@ -513,13 +513,13 @@
     {
       "version": "4.0.0",
       "platform": "Linux",
-      "message": "running",
-      "color": "#007ec6",
-      "checkId": 163795921690,
-      "status": "in_progress",
-      "conclusion": null,
-      "startedAt": "2026-12-31T05:16:06Z",
-      "completedAt": null
+      "message": "passing",
+      "color": "#4c1",
+      "checkId": 163803978114,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-31T05:21:37Z",
+      "completedAt": "2026-12-31T05:36:20Z"
     },
     {
       "version": "4.0.1",
