@@ -134,6 +134,7 @@ namespace Microsoft.Spark.Sql.Types
         /// <returns>Long object that represents the number of microseconds from the epoch of
         /// 1970-01-01T00:00:00.000000Z(UTC+00:00)</returns>
         internal long GetIntervalInMicroseconds() =>
-            (_dateTime.Ticks - DateType.s_unixTimeEpoch.Ticks) / 10;
+            // The epoch is microsecond-aligned. Divide first so negative offsets round down.
+            (_dateTime.Ticks / 10) - (DateType.s_unixTimeEpoch.Ticks / 10);
     }
 }
