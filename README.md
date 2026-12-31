@@ -29,13 +29,13 @@ The publisher runs on main pushes, periodically, and on eligible check-suite com
 | 3.4.1 | [passing](https://github.com/dotnet/spark/runs/163803885441) | [running](https://github.com/dotnet/spark/runs/163795921554) |
 | 3.4.2 | [running](https://github.com/dotnet/spark/runs/163795921741) | [running](https://github.com/dotnet/spark/runs/163795915703) |
 | 3.4.3 | [running](https://github.com/dotnet/spark/runs/163795931928) | [running](https://github.com/dotnet/spark/runs/163795912715) |
-| 3.4.4 | [running](https://github.com/dotnet/spark/runs/163795905720) | [running](https://github.com/dotnet/spark/runs/163795917569) |
+| 3.4.4 | [passing](https://github.com/dotnet/spark/runs/163804990606) | [running](https://github.com/dotnet/spark/runs/163795917569) |
 | 3.5.0 | [passing](https://github.com/dotnet/spark/runs/163804054735) | [running](https://github.com/dotnet/spark/runs/163795928103) |
 | 3.5.1 | [running](https://github.com/dotnet/spark/runs/163795924909) | [running](https://github.com/dotnet/spark/runs/163795924702) |
 | 3.5.2 | [running](https://github.com/dotnet/spark/runs/163795912859) | [running](https://github.com/dotnet/spark/runs/163795934631) |
 | 3.5.3 | [running](https://github.com/dotnet/spark/runs/163795918182) | [running](https://github.com/dotnet/spark/runs/163795918111) |
 | 4.0.0 | [running](https://github.com/dotnet/spark/runs/163795915507) | [passing](https://github.com/dotnet/spark/runs/163803978114) |
-| 4.0.1 | [running](https://github.com/dotnet/spark/runs/163795905814) | [running](https://github.com/dotnet/spark/runs/163795914781) |
+| 4.0.1 | [passing](https://github.com/dotnet/spark/runs/163804743490) | [running](https://github.com/dotnet/spark/runs/163795914781) |
 | 4.0.2 | [running](https://github.com/dotnet/spark/runs/163795912751) | [running](https://github.com/dotnet/spark/runs/163795915636) |
 | 4.0.3 | [running](https://github.com/dotnet/spark/runs/163795928127) | [running](https://github.com/dotnet/spark/runs/163795924749) |
 | 4.0.4 | [running](https://github.com/dotnet/spark/runs/163795928140) | [running](https://github.com/dotnet/spark/runs/163795931901) |
