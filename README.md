@@ -2,7 +2,7 @@
 
 Source: [main@3f6e1d5](https://github.com/dotnet/spark/commit/3f6e1d50c752cb95b9d3e54a72036ffbf183dbf0).
 
-Waiting for Azure pipeline 51729 to report checks.
+Azure pipeline 51729, [build 79518630](https://msasg.visualstudio.com/ManagedOSS/_build/results?buildId=79518630).
 
 This machine-owned branch contains cached GitHub Checks results, not build logs. Do not edit it manually.
 
