@@ -25,7 +25,7 @@ The publisher runs on main pushes, periodically, and on eligible check-suite com
 | 3.3.2 | [passing](https://github.com/dotnet/spark/runs/163803866651) | [passing](https://github.com/dotnet/spark/runs/163803325546) |
 | 3.3.3 | [passing](https://github.com/dotnet/spark/runs/163819394204) | [passing](https://github.com/dotnet/spark/runs/163811350748) |
 | 3.3.4 | [passing](https://github.com/dotnet/spark/runs/163820684323) | [passing](https://github.com/dotnet/spark/runs/163820670665) |
-| 3.4.0 | [running](https://github.com/dotnet/spark/runs/163795931830) | [passing](https://github.com/dotnet/spark/runs/163811405925) |
+| 3.4.0 | [passing](https://github.com/dotnet/spark/runs/163822166484) | [passing](https://github.com/dotnet/spark/runs/163811405925) |
 | 3.4.1 | [passing](https://github.com/dotnet/spark/runs/163803885441) | [passing](https://github.com/dotnet/spark/runs/163819831583) |
 | 3.4.2 | [passing](https://github.com/dotnet/spark/runs/163820025851) | [passing](https://github.com/dotnet/spark/runs/163811891991) |
 | 3.4.3 | [passing](https://github.com/dotnet/spark/runs/163820935756) | [passing](https://github.com/dotnet/spark/runs/163810884784) |
