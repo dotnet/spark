@@ -85,7 +85,9 @@ class DotnetBackendHandler(server: DotnetBackend, objectsTracker: JVMObjectTrack
           val address = serDe.readString(dis)
           assert(serDe.readObjectType(dis) == 'i')
           val port = serDe.readInt(dis)
-          server.setCallbackClient(address, port)
+          assert(serDe.readObjectType(dis) == 'c')
+          val secret = serDe.readString(dis)
+          server.setCallbackClient(address, port, secret)
           serDe.writeInt(dos, 0)
 
           // Sends reference of CallbackClient to dotnet side,

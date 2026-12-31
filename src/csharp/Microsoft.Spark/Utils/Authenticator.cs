@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.IO;
+using System.Text;
 using Microsoft.Spark.Interop.Ipc;
 using Microsoft.Spark.Network;
 
@@ -43,7 +44,7 @@ namespace Microsoft.Spark.Utils
             string clientSecret = SerDe.ReadString(socket.InputStream);
 
             bool result;
-            if (clientSecret == secret)
+            if (IsSecretEqual(clientSecret, secret))
             {
                 SerDe.Write(socket.OutputStream, s_validResponseCode);
                 result = true;
@@ -56,6 +57,29 @@ namespace Microsoft.Spark.Utils
 
             socket.OutputStream.Flush();
             return result;
+        }
+
+        private static bool IsSecretEqual(string actualSecret, string expectedSecret)
+        {
+            if ((actualSecret == null) || (expectedSecret == null))
+            {
+                return false;
+            }
+
+            byte[] actualBytes = Encoding.UTF8.GetBytes(actualSecret);
+            byte[] expectedBytes = Encoding.UTF8.GetBytes(expectedSecret);
+            if (actualBytes.Length != expectedBytes.Length)
+            {
+                return false;
+            }
+
+            int diff = 0;
+            for (int index = 0; index < actualBytes.Length; ++index)
+            {
+                diff |= actualBytes[index] ^ expectedBytes[index];
+            }
+
+            return diff == 0;
         }
     }
 }
