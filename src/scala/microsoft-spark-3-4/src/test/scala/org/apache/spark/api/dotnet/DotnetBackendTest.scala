@@ -29,11 +29,11 @@ class DotnetBackendTest {
   @Test
   def shouldNotResetCallbackClient(): Unit = {
     // Specifying port = 0 to select port dynamically.
-    backend.setCallbackClient(InetAddress.getLoopbackAddress.toString, port = 0)
+    backend.setCallbackClient(InetAddress.getLoopbackAddress.toString, port = 0, secret = "test-secret")
 
     assertTrue(backend.callbackClient.isDefined)
     assertThrows(classOf[Exception], () => {
-      backend.setCallbackClient(InetAddress.getLoopbackAddress.toString, port = 0)
+      backend.setCallbackClient(InetAddress.getLoopbackAddress.toString, port = 0, secret = "test-secret")
     })
   }
 }
